@@ -1,0 +1,17 @@
+manifest:
+  remotes:
+    - name: zephyrproject-rtos
+      url-base: https://github.com/zephyrproject-rtos
+
+  projects:
+    - name: zephyr
+      remote: zephyrproject-rtos
+      revision: v4.4.0  # Lock to a specific Zephyr release or commit. Keep in sync with flake.nix
+      import:           # Only pull in the dependencies the SAMD21 needs
+        name-allowlist:
+          - cmsis
+          - cmsis_6
+          - hal_atmel
+
+  self:
+    path: software
